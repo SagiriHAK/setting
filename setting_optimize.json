@@ -1,0 +1,127 @@
+{
+  // Window / UI
+  "window.zoomLevel": -1,
+  "window.openFilesInNewWindow": "off",
+  "window.commandCenter": true,
+  "window.customTitleBarVisibility": "never",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorTheme": "GitHub Dark Dimmed",
+  "workbench.startupEditor": "none",
+
+  // Files
+  "files.autoSave": "afterDelay",
+  "files.autoSaveWhenNoErrors": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "files.eol": "\n",
+
+  // Explorer
+  "explorer.incrementalNaming": "smart",
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+
+  // Editor - General
+  "editor.fontSize": 17,
+  "editor.fontFamily": "'Monaspace Neon Var', '0xProto', 'HackGen', monospace",
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.lineHeight": 22,
+  "editor.letterSpacing": 1,
+  "editor.minimap.enabled": false,
+  "editor.cursorStyle": "block",
+  "editor.cursorBlinking": "expand",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.copyWithSyntaxHighlighting": false,
+  "editor.dragAndDrop": false,
+  "editor.wordWrap": "off",
+  "editor.renderWhitespace": "selection",
+  "editor.showFoldingControls": "always",
+  "editor.guides.bracketPairs": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.suggestSelection": "first",
+  "editor.snippetSuggestions": "top",
+  "editor.parameterHints.enabled": false,
+  "editor.acceptSuggestionOnEnter": "off",
+  "editor.accessibilitySupport": "off",
+
+  // Formatter
+  "editor.formatOnSave": false,
+  "editor.formatOnType": false,
+  "editor.formatOnPaste": false,
+  "typescript.format.enable": false,
+
+  // Theme / Colors
+  "workbench.colorCustomizations": {
+    "editorCursor.foreground": "#f858f07f",
+    "terminalCursor.foreground": "#f858f07f",
+
+    "editorBracketHighlight.foreground1": "#828282",
+    "editorBracketHighlight.foreground2": "#828282",
+    "editorBracketHighlight.foreground3": "#6b5f5f",
+    "editorBracketHighlight.foreground4": "#828282",
+    "editorBracketHighlight.foreground5": "#828282",
+    "editorBracketHighlight.foreground6": "#828282"
+  },
+
+  // Debug
+  "debug.inlineValues": "on",
+  "debug.openDebug": "openOnDebugBreak",
+  "debug.internalConsoleOptions": "neverOpen",
+
+  // Terminal
+  "terminal.integrated.fontSize": 15,
+  "terminal.integrated.fontFamily": "'0xProto', 'HackGen', monospace",
+  "terminal.integrated.copyOnSelection": true,
+  "terminal.integrated.rightClickBehavior": "paste",
+  "terminal.integrated.enableMultiLinePasteWarning": "auto",
+
+  // Remote SSH
+  "remote.SSH.remotePlatform": {
+    "miyabe": "linux"
+  },
+  "remote.autoForwardPorts": true,
+  "remote.restoreForwardedPorts": true,
+  "remote.SSH.lockfilesInTmp": true,
+
+  // Python
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.autoImportCompletions": true,
+  "python.terminal.activateEnvironment": true,
+
+  // Git / GitHub
+  "git.confirmSync": false,
+  "github.copilot.nextEditSuggestions.enabled": false,
+
+  // JSON
+  "[json]": {
+    "editor.quickSuggestions": {
+      "strings": true
+    },
+    "editor.suggest.insertMode": "replace"
+  },
+
+  // Python Editor
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.wordBasedSuggestions": "off",
+    "editor.suggest.insertMode": "replace"
+  },
+
+  // Markdown
+  "[markdown]": {
+    "editor.formatOnSave": false,
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.unicodeHighlight.invisibleCharacters": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.renderWhitespace": "boundary",
+    "editor.wordWrap": "on",
+
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    }
+  }
+}
