@@ -1,0 +1,301 @@
+{
+  "window.zoomLevel": -1,
+  "window.openFilesInNewWindow": "off",
+  "window.commandCenter": true,
+  "window.customTitleBarVisibility": "never",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorTheme": "Kimbie Dark",
+  //behavior on save
+  "files.autoSave": "afterDelay",
+  "files.autoSaveWhenNoErrors": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": false,
+  //formatter
+  "typescript.format.enable": false,
+  "editor.formatOnSave": false,
+  "editor.formatOnType": false,
+  "editor.formatOnPaste": false,
+  //font setting
+  "editor.fontSize": 17,
+  "terminal.integrated.fontSize": 14,
+  "debug.console.fontSize": 15,
+  "editor.fontFamily": "'Moralerspace Argon HW', '0xProto Regular', 'HackGen', 'monospace'",
+  "terminal.integrated.fontFamily": "'0xProto', 'HackGen', 'monospace'",
+  "editor.tabSize": 4,
+  //letter spacing
+  "editor.letterSpacing": 1,
+  "editor.lineHeight": 21,
+  "terminal.integrated.letterSpacing": 1,
+  //hide minimap on right-side
+  "editor.minimap.enabled": false,
+  //change cursor
+  "editor.cursorStyle": "block",
+  "editor.cursorBlinking": "expand",
+  //cursor move smoothly
+  "editor.cursorSmoothCaretAnimation": "on",
+  //color
+  "editor.bracketPairColorization.enabled": true,
+  "workbench.colorCustomizations": {
+    "editorCursor.foreground": "#f858f07f",
+    "terminalCursor.foreground": "#f858f07f",
+    "editorBracketHighlight.foreground1": "#828282",
+    "editorBracketHighlight.foreground2": "#828282",
+    "editorBracketHighlight.foreground3": "#828282",
+    "editorBracketHighlight.foreground4": "#828282",
+    "editorBracketHighlight.foreground5": "#828282",
+    "editorBracketHighlight.foreground6": "#828282"
+  },
+  //debug setting
+  "debug.inlineValues": "on",
+  "debug.openDebug": "openOnDebugBreak",
+  "debug.internalConsoleOptions": "neverOpen",
+  //editor setting
+  "editor.copyWithSyntaxHighlighting": false, //copy
+  "editor.dragAndDrop": false,
+  "editor.wordWrap": "off",
+  "editor.renderWhitespace": "selection",
+  "editor.showFoldingControls": "always",
+  "editor.suggestSelection": "first",
+  "editor.guides.bracketPairs": true,
+  "editor.parameterHints.enabled": false,
+  "editor.acceptSuggestionOnEnter": "off",
+  "editor.snippetSuggestions": "top",
+  //file setting
+  "files.eol": "\n",
+  "explorer.incrementalNaming": "smart",
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  //workbench setting
+  "workbench.startupEditor": "none",
+  //live server
+  "liveServer.settings.donotVerifyTags": true,
+  "liveServer.settings.donotShowInfoMsg": true,
+  //others
+  "vscode-pets.theme": "forest",
+  "git.confirmSync": false,
+  "remote.SSH.remotePlatform": {
+    "hiroto": "linux",
+    "saku": "linux"
+  },
+  //terminal setting
+  "terminal.integrated.copyOnSelection": true,
+  "terminal.integrated.rightClickBehavior": "paste",
+  "terminal.integrated.enableMultiLinePasteWarning": "auto",
+  "terminal.integrated.defaultProfile.windows": "Ubuntu-22.04 (WSL)",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell": {
+      "source": "PowerShell",
+      "icon": "terminal-powershell"
+    },
+    "Command Prompt": {
+      "path": [
+        "${env:windir}\\Sysnative\\cmd.exe",
+        "${env:windir}\\System32\\cmd.exe"
+      ],
+      "args": [],
+      "icon": "terminal-cmd"
+    },
+    "Git Bash": {
+      "source": "Git Bash",
+      "icon": "terminal-bash"
+    },
+    "Ubuntu-22.04 (WSL)": {
+      "path": "C:\\WINDOWS\\System32\\wsl.exe",
+      "args": ["-d", "Ubuntu-22.04"],
+      "icon": "terminal-ubuntu"
+    },
+  },
+
+  "[json]": {
+    "editor.quickSuggestions": {
+      "strings": true
+    },
+    "editor.suggest.insertMode": "replace",
+    // "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[c]": {
+    // "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[cpp]": {
+    "editor.wordBasedSuggestions": "off",
+    "editor.suggest.insertMode": "replace",
+    "editor.semanticHighlighting.enabled": true,
+    // "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[java]": {
+    // "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[python]": {
+    // "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnType": true
+  },
+  "python.analysis.typeCheckingMode": "off",
+  "[html, css]": {
+    // "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.suggest.insertMode": "replace"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": null,
+    "editor.formatOnSave": false,
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.unicodeHighlight.invisibleCharacters": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.renderWhitespace": "boundary",
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    },
+    "cSpell.fixSpellingWithRenameProvider": true,
+    "cSpell.advanced.feature.useReferenceProviderWithRename": true,
+    "cSpell.advanced.feature.useReferenceProviderRemove": "/^#+\\s/"
+  },
+
+  //**************************
+  //latex
+  //**************************
+  "[latex]": {
+    "files.autoSave": "onFocusChange",
+    "editor.wordWrap": "on",
+    "editor.formatOnSave": false,
+    "editor.formatOnType": false,
+    "editor.formatOnPaste": false,
+    "editor.suggestSelection": "recentlyUsedByPrefix",
+    "editor.unicodeHighlight.includeComments": false,
+    "editor.unicodeHighlight.invisibleCharacters": false,
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.unicodeHighlight.nonBasicASCII": false
+  },
+  "[bibtex]": {
+    "files.autoSave": "onFocusChange"
+  },
+  "latex-workshop.latex.outDir": "out",
+  "latex-workshop.intellisense.package.enabled": true,
+  // "latex-workshop.latex.autoClean.run": "onFailed",
+  "latex-workshop.view.pdf.scrollMode": 2,
+  "latex-workshop.latex.clean.fileTypes": [
+    "%DOCFILE%.acn",
+    "%DOCFILE%.acr",
+    "%DOCFILE%.alg",
+    "%DOCFILE%.aux",
+    "%DOCFILE%.bbl",
+    "%DOCFILE%.blg",
+    "%DOCFILE%.dvi",
+    "%DOCFILE%.fdb_latexmk",
+    "%DOCFILE%.fls",
+    "%DOCFILE%.glg",
+    "%DOCFILE%.glo",
+    "%DOCFILE%.gls",
+    "%DOCFILE%.idx",
+    "%DOCFILE%.ind",
+    "%DOCFILE%.ist",
+    "%DOCFILE%.lof",
+    "%DOCFILE%.lot",
+    "%DOCFILE%.nav",
+    "%DOCFILE%.out",
+    "%DOCFILE%.snm",
+    "%DOCFILE%.synctex.gz",
+    "%DOCFILE%.synctex.gz(busy)",
+    "%DOCFILE%.synctex(busy)",
+    "%DOCFILE%.toc",
+    "%DOCFILE%.vrb",
+    "%DOCFILE%_minted%DOCFILE%"
+    // "__latexindent_temp.tex"
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk",
+      "tools": ["latexmk"]
+    }
+  ],
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-halt-on-error",
+        "-pdfdvi",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "lualatexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-lualatex",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "latexmk_rconly",
+      "command": "latexmk",
+      "args": ["%DOC%"],
+      "env": {}
+    },
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "bibtex",
+      "command": "bibtex",
+      "args": ["%DOCFILE%"],
+      "env": {}
+    },
+    {
+      "name": "rnw2tex",
+      "command": "Rscript",
+      "args": [
+        "-e",
+        "knitr::opts_knit$set(concordance = TRUE); knitr::knit('%DOCFILE_EXT%')"
+      ],
+      "env": {}
+    },
+    {
+      "name": "jnw2tex",
+      "command": "julia",
+      "args": ["-e", "using Weave; weave(\"%DOC_EXT%\", doctype=\"tex\")"],
+      "env": {}
+    },
+    {
+      "name": "jnw2texmintex",
+      "command": "julia",
+      "args": [
+        "-e",
+        "using Weave; weave(\"%DOC_EXT%\", doctype=\"texminted\")"
+      ],
+      "env": {}
+    },
+    {
+      "name": "tectonic",
+      "command": "tectonic",
+      "args": ["--synctex", "--keep-logs", "%DOC%.tex"],
+      "env": {}
+    }
+  ],
+  
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+}
