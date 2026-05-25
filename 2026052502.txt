@@ -1,0 +1,155 @@
+PaddleOCRの設定・画像の前処理（1）と、正規表現などを用いたポストプロセス（2）を組み合わせたPythonの実装例です。
+
+事前に、認識対象を絞り込むためのカスタム辞書ファイル（例: `custom_dict.txt`）を作成し、プロジェクト内に配置しておいてください。
+
+> **カスタム辞書（`custom_dict.txt`）の中身の例**
+> 大文字・小文字の英数字と、使用する記号 `#` のみを1行ずつ記述します。
+> ```text
+> #
+> 0
+> 1
+> ... (中略)
+> 9
+> A
+> B
+> ... (中略)
+> z
+> 
+> ```
+> 
+> 
+
+---
+
+## 1. 設定と画像前処理・2. ポストプロセスの実装例
+
+```python
+import cv2
+import numpy as np
+import re
+from paddleocr import PaddleOCR
+
+# =====================================================================
+# 1. PaddleOCRの初期化（カスタム辞書の適用）
+# =====================================================================
+# lang='en' を指定し、rec_char_dict_path に作成した辞書へのパスを渡します
+ocr = PaddleOCR(
+    use_angle_cls=False,       # 傾き反転が不要ならFalseで高速化
+    lang='en',                 # 英語（ラテン文字）モデルを使用
+    rec_char_dict_path='custom_dict.txt',  # 認識対象を英数字+#に限定
+    show_log=False
+)
+
+def preprocess_image(image_path):
+    """
+    1. 画像の前処理
+    コントラスト調整と余白追加（パディング）を行い、認識率を安定させる
+    """
+    img = cv2.imread(image_path)
+    if img is None:
+        raise ValueError("画像が読み込めませんでした。パスを確認してください。")
+        
+    # グレースケール化
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    
+    # コントラスト強調 (適応的ヒストグラム平滑化: CLAHE)
+    # 手書きの薄い部分や紙の影によるノイズを軽減
+    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+    enhanced = clahe.apply(gray)
+    
+    # パディングの追加（端の文字「L」や「#」が画像端にあって切れるのを防ぐ）
+    padding = 30
+    padded_img = cv2.copyMakeBorder(
+        enhanced, padding, padding, padding, padding, 
+        cv2.BORDER_CONSTANT, value=[255, 255, 255] # 白背景でパディング
+    )
+    
+    # PaddleOCRの入力仕様（3チャンネル）に合わせてBGRに変換
+    processed_img = cv2.cvtColor(padded_img, cv2.COLOR_GRAY2BGR)
+    return processed_img
+
+
+def correction_post_process(ocr_result):
+    """
+    2. ポストプロセス（後処理）
+    ドメイン知識（LB始まり、#挟み、文字数）を利用したルール補正
+    """
+    if not ocr_result or not ocr_result[0]:
+        return []
+        
+    corrected_results = []
+    
+    for line in ocr_result[0]:
+        box, (text, confidence) = line
+        
+        # 1. 空白の除去（手書きの隙間でスペースが入ることがあるため）
+        text = text.replace(" ", "")
+        
+        # 2. 形状起因の定番の誤認識をルールベースで強制矯正
+        # 先頭の「L」が「1」「l」「i」に化けた場合の救済
+        if text.startswith("1B") or text.startswith("lB") or text.startswith("iB"):
+            text = "LB" + text[2:]
+            
+        # 先頭または末尾の「#」が「[」「]」「{」「}」などに化けた場合の救済
+        if text.startswith("[") or text.startswith("{"):
+            text = "#" + text[1:]
+        if text.endswith("]") or text.endswith("}"):
+            text = text[:-1] + "#"
+            
+        # 3. 正規表現によるバリデーション（LBパターン or #挟みパターン）
+        # LBから始まり、後ろに英数字が8〜10文字
+        pattern_lb = re.compile(r'^LB[a-zA-Z0-9]{8,10}$')
+        # #ではじまり、中に英数字が8〜10文字、#で終わる
+        pattern_hash = re.compile(r'^#[a-zA-Z0-9]{8,10}#$')
+        
+        is_valid = False
+        match_rule = "Unknown"
+        
+        if pattern_lb.match(text):
+            is_valid = True
+            match_rule = "LB_Pattern"
+        elif pattern_hash.match(text):
+            is_valid = True
+            match_rule = "Hash_Pattern"
+            
+        corrected_results.append({
+            "text": text,
+            "confidence": confidence,
+            "is_valid": is_valid,
+            "rule": match_rule,
+            "box": box
+        })
+        
+    return corrected_results
+
+
+# =====================================================================
+# パイプラインの実行
+# =====================================================================
+if __name__ == "__main__":
+    target_image = "test_handwriting.png"
+    
+    # 前処理の実行
+    proc_img = preprocess_image(target_image)
+    
+    # 推論（テキスト検出 & 認識）
+    raw_result = ocr.ocr(proc_img, cls=False)
+    
+    # 後処理・バリデーションの適用
+    final_outputs = correction_post_process(raw_result)
+    
+    # 結果の出力
+    for res in final_outputs:
+        print(f"結果: {res['text']} | 確信度: {res['confidence']:.4f} | ルール適合: {res['is_valid']} ({res['rule']})")
+
+```
+
+---
+
+### 実装のポイント
+
+* **`rec_char_dict_path` による効果:** これに限定することで、モデル内部のSoftmax関数が「英数字・`#`」以外のスロット（日本語、他の記号など）に確率を配分しなくなるため、大文字小文字の識別境界がシャープになります。
+* **手書き特有の「文字切れ」対策:**
+手書き文字の最初と最後（特にスラッシュやシャープなど）は画像の境界線ギリギリに書かれやすいため、`cv2.copyMakeBorder` による白枠パディングが検出漏れ（Missing Box）の防止に直結します。
+* **ルールベースの「矯正」:**
+OCRの文字認識モデルの最終レイヤーの出力を見る前に、`1B` を `LB` に置換するような自前ドメインのヒューリスティクスを1ステップ挟むだけで、完全に誤認識した文字列を「正解ルート」に引き戻し、後続の正規表現チェックを通過させることができます。
